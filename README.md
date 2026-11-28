@@ -96,17 +96,19 @@ Follow these steps to run Yours2Ours locally:
 6. Alternatively, install the **Live Server** extension in Visual Studio Code, right-click `index.html`, and select **Open with Live Server**.
 7. Explore the available pages and features of Yours2Ours.
 
+## Project Limitations
 
-## Known Limitations
+The Yours2Ours project has the following limitations:
 
-The current version of Yours2Ours may have the following limitations:
+- The resource-matching feature relies on basic keyword matching rather than advanced recommendation algorithms.
+- Resource availability, descriptions, and user information depend on the accuracy of the data provided by community members.
+- The system does not guarantee the quality, safety, or reliability of shared resources and arrangements.
+- No real-time notifications for booking updates or request matches.
+- Limited resource-matching accuracy when users provide incomplete or unrelated descriptions.
+- No integrated online payment or transaction processing system.
+- Limited data storage capabilities, as the system currently uses in-memory storage and data may not persist after restarting the server.
+- Limited security and data protection features, with no advanced authentication or encryption mechanisms.
 
-- The platform may have limited functionality depending on the implemented features.
-- User matching may rely on basic search and filtering rather than advanced recommendation algorithms.
-- Resource availability depends on the information provided by users.
-- User verification and security features may be limited.
-- Real-time messaging and notifications may not yet be available.
-- The platform may require additional development to support a larger number of users.
 
 
 ## Future Improvements
