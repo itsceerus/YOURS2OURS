@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yours2Ours – Share skills, spaces, amenities and supplies</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-top">
+      <div>
+        <h1>Yours2Ours</h1>
+        <p class="tagline">Share, exchange, lend and donate within your community.</p>
+      </div>
+      <div class="acting">
+        <label for="acting-as">Acting as</label>
+        <select id="acting-as"></select>
+      </div>
+    </div>
+    <nav class="wrap tabs" aria-label="Main">
+      <button type="button" data-tab="browse" aria-selected="true">Browse</button>
+      <button type="button" data-tab="share" aria-selected="false">Share</button>
+      <button type="button" data-tab="requests" aria-selected="false">Requests</button>
+      <button type="button" data-tab="matches" aria-selected="false">Matches</button>
+      <button type="button" data-tab="bookings" aria-selected="false">Bookings</button>
+      <button type="button" data-tab="profile" aria-selected="false">Profile</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p id="global-msg" class="msg" role="status"></p>
+
+    <section id="tab-browse" class="panel">
+      <h2>Browse community resources</h2>
+      <form id="filter-form" class="row" novalidate>
+        <div class="field grow">
+          <label for="f-q">Search</label>
+          <input id="f-q" type="search" placeholder="e.g. tutoring, parking, ladder">
+        </div>
+        <div class="field">
+          <label for="f-type">Type</label>
+          <select id="f-type">
+            <option value="">All types</option>
+            <option value="skill">Skills</option>
+            <option value="space">Spaces</option>
+            <option value="amenity">Amenities</option>
+            <option value="supply">Supplies</option>
+          </select>
+        </div>
+      </form>
+      <div id="resource-list" class="grid"></div>
+    </section>
+
+    <section id="tab-share" class="panel" hidden>
+      <h2>Share something</h2>
+      <form id="share-form" class="form" novalidate>
+        <div class="field">
+          <label for="s-type">What are you sharing?</label>
+          <select id="s-type">
+            <option value="skill">Skill (tutoring, cooking, gardening, repairs)</option>
+            <option value="space">Space (room, parking, yard)</option>
+            <option value="amenity">Amenity (facility, equipment, appliance)</option>
+            <option value="supply">Supply (item to lend, donate or exchange)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-mode">How?</label>
+          <select id="s-mode">
+            <option value="offer">Offer</option>
+            <option value="exchange">Exchange</option>
+            <option value="lend">Lend</option>
+            <option value="donate">Donate</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-title">Title</label>
+          <input id="s-title" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="s-desc">Description</label>
+          <textarea id="s-desc" rows="4" maxlength="500"></textarea>
+        </div>
+        <div class="field">
+          <label for="s-detail" id="s-detail-label">Skill level (optional)</label>
+          <input id="s-detail" maxlength="100">
+        </div>
+        <button type="submit" class="btn">Post resource</button>
+        <p id="share-msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section id="tab-requests" class="panel" hidden>
+      <h2>Requests</h2>
+      <form id="request-form" class="form" novalidate>
+        <div class="field">
+          <label for="r-type">What do you need?</label>
+          <select id="r-type">
+            <option value="skill">A skill</option>
+            <option value="space">A space</option>
+            <option value="amenity">An amenity</option>
+            <option value="supply">A supply</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-title">Title</label>
+          <input id="r-title" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="r-desc">Description</label>
+          <textarea id="r-desc" rows="3" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn">Post request</button>
+        <p id="request-msg" class="msg" role="status"></p>
+      </form>
+      <h3>Open requests</h3>
+      <div id="request-list" class="grid"></div>
+    </section>
+
+    <section id="tab-matches" class="panel" hidden>
+      <h2>Your matches</h2>
+      <p class="muted">Matches connect requests with offers of the same type that share keywords in the title.</p>
+      <div id="match-list" class="grid"></div>
+    </section>
+
+    <section id="tab-bookings" class="panel" hidden>
+      <h2>Bookings and scheduling</h2>
+      <p class="muted">Book a resource from the Browse tab. The person sharing marks a booking completed, then the booker can leave a rating.</p>
+      <div id="booking-list" class="grid"></div>
+    </section>
+
+    <section id="tab-profile" class="panel" hidden>
+      <h2>Profiles</h2>
+      <div class="two-col">
+        <form id="register-form" class="form" novalidate>
+          <h3>Create a profile</h3>
+          <div class="field"><label for="u-name">Name</label><input id="u-name" maxlength="60"></div>
+          <div class="field"><label for="u-email">Email</label><input id="u-email" type="email" maxlength="100"></div>
+          <div class="field"><label for="u-location">Neighborhood or location</label><input id="u-location" maxlength="80"></div>
+          <div class="field"><label for="u-bio">Bio (optional)</label><textarea id="u-bio" rows="3" maxlength="300"></textarea></div>
+          <button type="submit" class="btn">Create profile</button>
+          <p id="register-msg" class="msg" role="status"></p>
+        </form>
+        <form id="edit-form" class="form" novalidate>
+          <h3>Edit my profile</h3>
+          <div class="field"><label for="e-name">Name</label><input id="e-name" maxlength="60"></div>
+          <div class="field"><label for="e-location">Neighborhood or location</label><input id="e-location" maxlength="80"></div>
+          <div class="field"><label for="e-bio">Bio</label><textarea id="e-bio" rows="3" maxlength="300"></textarea></div>
+          <button type="submit" class="btn">Save changes</button>
+          <p id="edit-msg" class="msg" role="status"></p>
+        </form>
+      </div>
+      <h3>Reviews I have received</h3>
+      <div id="my-reviews" class="grid"></div>
+      <h3>Community members</h3>
+      <div id="member-list" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="book-dialog">
+    <form id="book-form" class="form" novalidate>
+      <h3 id="book-title">Book</h3>
+      <div class="field"><label for="b-date">Date</label><input id="b-date" type="date"></div>
+      <div class="field"><label for="b-time">Time</label><input id="b-time" type="time"></div>
+      <div class="field"><label for="b-note">Note (optional)</label><textarea id="b-note" rows="2" maxlength="200"></textarea></div>
+      <div class="row">
+        <button type="submit" class="btn">Confirm booking</button>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+      </div>
+      <p id="book-msg" class="msg" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="review-dialog">
+    <form id="review-form" class="form" novalidate>
+      <h3>Rate this exchange</h3>
+      <div class="field">
+        <label for="rv-rating">Rating</label>
+        <select id="rv-rating">
+          <option value="5">5 – Excellent</option>
+          <option value="4">4 – Good</option>
+          <option value="3">3 – Okay</option>
+          <option value="2">2 – Poor</option>
+          <option value="1">1 – Bad</option>
+        </select>
+      </div>
+      <div class="field"><label for="rv-comment">Feedback (optional)</label><textarea id="rv-comment" rows="3" maxlength="300"></textarea></div>
+      <div class="row">
+        <button type="submit" class="btn">Submit review</button>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+      </div>
+      <p id="review-msg" class="msg" role="status"></p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Yours2Ours. Built by Group 12: IT 2114.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
