@@ -61,25 +61,27 @@ Sastado, Vrenda Yziella - BackEnd Developer
 Furto, Benhar F. - Documentation
 
 
-# OOP Concepts Demonstrated
+# Yours2Ours
 
-Yours2Ours demonstrates the four fundamental principles of Object-Oriented Programming (OOP), which help organize the system, improve code reusability, and make the application easier to maintain.
+## OOP Concepts Used in the Yours2Ours Project
 
-## 1. Encapsulation
+Yours2Ours applies the concepts learned in OOP 101 by organizing the system into classes and objects, using inheritance to group related resources, encapsulating data, and applying polymorphism to handle different types of shared resources. These concepts help make the program organized, reusable, and easier to maintain.
 
-Protects and manages data within classes. For example, the `User` class can contain personal information and account details that are accessed or modified through appropriate methods.
+| OOP Concept | How It Is Used in the Project |
+|---|---|
+| **Encapsulation** | The project uses private fields in classes such as `User`, `Booking`, `Review`, and `Resource` to protect data. Getters and setters or specific methods are used to access and modify information, such as updating a user's profile or changing a booking status. |
+| **Inheritance** | The `Skill`, `Space`, `Amenity`, and `Supply` classes inherit from the abstract `Resource` class. This allows them to share common attributes such as ID, owner, title, description, and sharing mode without repeating the same code. |
+| **Polymorphism** | The project uses polymorphism through the `Resource` class and its subclasses. Each resource type overrides methods such as `getType()` and `detailLabel()` to provide its own specific information, such as skill level, equipment and condition, or quantity. |
+| **Abstraction** | The abstract `Resource` class provides a common structure for all shared resources while hiding the specific implementation details of each resource type. It defines methods that subclasses must implement, such as `getType()` and `detailLabel()`. |
+| **Classes and Objects** | The project uses classes such as `User`, `Resource`, `Booking`, `Request`, and `Review` to represent the different components of the sharing platform. Objects are created from these classes to store and manage actual user accounts, shared resources, booking transactions, requests, and reviews. |
+| **Constructors** | Constructors are used to initialize objects with their necessary data. For example, the `User` constructor initializes a user's ID, name, email, location, and bio, while the `Booking` constructor initializes the details of a booking. |
+| **Association** | The project connects different objects through their IDs. For example, a `Booking` is associated with a `User` and a `Resource`, while a `Review` is associated with a completed `Booking` and the users involved in the transaction. |
 
-## 2. Inheritance
+---
 
-Allows classes to inherit properties and methods from another class. For example, `Skill`, `Space`, `Amenity`, and `Supply` can inherit common properties from a general `Resource` class.
+## Project Overview
 
-## 3. Polymorphism
-
-Allows different objects to implement the same method in different ways. For example, different resource types can have their own implementation of a `displayDetails()` method to show their specific information.
-
-## 4. Abstraction
-
-Hides unnecessary implementation details and focuses on essential functionalities. For example, users can request or book resources without needing to understand the internal processes of the system.
+Yours2Ours is a community-sharing platform designed to encourage members to share resources, skills, spaces, amenities, and supplies. By applying Object-Oriented Programming principles, the system organizes its components into reusable and manageable classes, making the application easier to maintain and develop.
 
 
 ## Instructions for Running the Program
