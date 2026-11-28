@@ -1,4 +1,4 @@
-# YOURS2OURS
+#YOURS2OURS
 
 **Description**
 Yours2Ours is a community-based platform designed to connect individuals who want to share, exchange, lend, donate, or access available skills, spaces, amenities, supplies, and other useful resources. The platform encourages community members to help one another by making unused resources more accessible and allowing people to offer their abilities and resources to those who need them.
