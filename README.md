@@ -39,6 +39,7 @@ This project is developed using the following web technologies:
 - **CSS (Cascading Style Sheets)** – Used to design and style the website, including colors, fonts, layouts, and responsive elements to provide a clean and user-friendly interface.
 
 - **JavaScript** – Used to add interactivity and functionality to the website, allowing users to interact with features such as resource listings, search functions, request forms, and other system activities.
+- **Java** - Used for the back-end logic of the system, built with the Java standard library and no external frameworks. It uses object-oriented programming: a Resource base class with Skill, Space, Amenity, and Supply subclasses. This demonstrates encapsulation, inheritance, polymorphism, and abstraction. The Java code handles user accounts, resource listings, requests, matching, bookings, and reviews.
 
 ## Project Description
 
